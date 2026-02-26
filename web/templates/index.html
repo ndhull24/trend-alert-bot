@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trend Alert Bot</title>
+
+    <form method="get" style="margin: 12px 0; display: flex; gap: 12px; align-items: center;">
+        <label>
+            Watchlist:
+            <select name="watchlist">
+                {% for w in watchlists %}
+                    <option value="{{ w }}" {% if w == selected_watchlist %}selected{% endif %}>
+                        {{ w }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Company:
+            <select name="company">
+                {% for c in companies %}
+                    <option value="{{ c }}" {% if c == selected_company %}selected{% endif %}>
+                        {{ c }}
+                    </option>
+                {% endfor %}
+            </select>
+        </label>
+
+        <label>
+            Alerts only:
+            <input
+                type="checkbox"
+                name="alerts_only"
+                value="true"
+                {% if alerts_only %}checked{% endif %}
+            >
+        </label>
+
+        <button type="submit">Apply</button>
+    </form>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f7f9;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .filters {
+            margin-bottom: 15px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .confidence {
+            font-weight: bold;
+        }
+
+        .high {
+            color: #0a7f2e;
+        }
+
+        .low {
+            color: #999;
+        }
+
+        .meta {
+            font-size: 12px;
+            color: #666;
+        }
+
+        a {
+            text-decoration: none;
+            color: #1a73e8;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>🧠 Competitive News & Trend Alert Bot</h1>
+
+    <div class="filters">
+        {% if alerts_only %}
+            <a href="/">Show all items</a>
+        {% else %}
+            <a href="/?alerts_only=true">Show alerts only</a>
+        {% endif %}
+    </div>
+
+    {% for item in items %}
+        <div class="card">
+            <div class="confidence {% if item.confidence and item.confidence >= 0.72 %}high{% else %}low{% endif %}">
+                Confidence:
+                {{ "%.2f"|format(item.confidence) if item.confidence else "—" }}
+            </div>
+
+            <h3>
+                <a href="{{ item.link }}" target="_blank">
+                    {{ item.title }}
+                </a>
+            </h3>
+
+            <div class="meta">
+                Source: {{ item.source }} |
+                Added: {{ item.created_at.strftime("%Y-%m-%d %H:%M") }}
+            </div>
+
+            {% if item.reason %}
+                <p>
+                    <strong>Why it triggered:</strong>
+                    {{ item.reason }}
+                </p>
+            {% endif %}
+
+            {% if item.summary %}
+                <p>
+                    {{ item.summary[:400] }}
+                    {% if item.summary|length > 400 %}…{% endif %}
+                </p>
+            {% endif %}
+        </div>
+    {% endfor %}
+</body>
+</html>

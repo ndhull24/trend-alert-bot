@@ -1,0 +1,10 @@
+feedparser==6.0.11
+requests==2.32.3
+python-dotenv==1.0.1
+pydantic==2.9.2
+SQLAlchemy==2.0.36
+APScheduler==3.10.4
+sentence-transformers==3.0.1
+numpy==2.0.2
+beautifulsoup
+lxml

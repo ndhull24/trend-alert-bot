@@ -1,0 +1,83 @@
+{
+  "companies_master": [
+    "Adobe",
+    "Dell Technologies",
+    "GE Healthcare",
+    "NTT",
+    "Juniper Networks",
+    "Shopify",
+    "UiPath",
+    "SAS",
+    "Seismic",
+    "DailyPay",
+    "Hyland",
+    "Gainsight",
+    "Fluence Energy",
+    "Aspect Software",
+    "Lensa",
+    "MRI Software",
+    "AvidXchange",
+    "NEOGOV",
+    "Insurity",
+    "Press Ganey",
+    "Greenhouse Software",
+    "Catchpoint",
+    "SurveyMonkey",
+    "HubSpot",
+    "Community Brands",
+    "Lacework",
+    "Autodesk"
+  ],
+
+  "watchlists": [
+    {
+      "name": "Klue + Competitive Intelligence",
+      "companies": ["Klue", "Crayon", "Kompyte"],
+      "industries": [
+        "competitive intelligence",
+        "sales enablement",
+        "product marketing"
+      ],
+      "keywords": [
+        "battlecard",
+        "win-loss",
+        "competitive intel",
+        "pricing",
+        "launch",
+        "funding",
+        "acquisition"
+      ]
+    }
+  ],
+
+  "rss_feeds": [
+    "https://techcrunch.com/feed/",
+    "https://www.theverge.com/rss/index.xml",
+    "https://venturebeat.com/feed/",
+    "https://www.techmeme.com/feed.xml",
+
+    "https://www.reddit.com/r/sales/.rss",
+    "https://www.reddit.com/r/startups/.rss",
+    "https://www.reddit.com/r/SaaS/.rss",
+    "https://www.reddit.com/r/technology/.rss",
+
+    "https://news.google.com/rss/search?q=competitive+intelligence&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=sales+enablement&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=product+marketing&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=enterprise+SaaS&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=AI+software+funding&hl=en-US&gl=US&ceid=US:en",
+
+    "https://www.prnewswire.com/rss/technology-latest-news/technology-latest-news-list.rss",
+    "https://www.globenewswire.com/RssFeed/industry/Technology",
+
+    "https://feeds.feedburner.com/CBInsights",
+    "https://feeds.feedburner.com/AllCrunchbase",
+
+    "http://export.arxiv.org/rss/cs.AI",
+    "http://export.arxiv.org/rss/cs.LG"
+  ],
+
+  "thresholds": {
+    "alert_confidence": 0.72
+  }
+}
